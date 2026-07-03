@@ -51,11 +51,11 @@
 
 ### GitHub Stats
 
-<p align="center">
+<!-- <p align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=CodeWithParthiv&show_icons=true&theme=tokyonight" alt="GitHub Stats" />
   &nbsp;&nbsp;
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=CodeWithParthiv&layout=compact&theme=tokyonight" alt="Top Languages" />
-</p>
+</p> -->
 <p align="center">
   <img src="https://github-readme-streak-stats.herokuapp.com?user=CodeWithParthiv&theme=tokyonight" alt="Streak Stats" />
 </p>
