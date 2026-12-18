@@ -567,6 +567,13 @@ ${cfg.education.map(([deg, school]) => `- **${deg}**, ${school}`).join('\n')}
 Email **[${cfg.email}](mailto:${cfg.email})** &nbsp;·&nbsp; demos on **[Hugging Face](https://huggingface.co/parthiv404)**
 
 </div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/output/github-snake-dark.svg">
+  <img alt="Contribution graph, eaten by a snake. Rebuilt daily." src="https://raw.githubusercontent.com/${cfg.username}/${cfg.username}/output/github-snake.svg" width="100%">
+</picture>
 `;
 await writeFile(P('README.md'), readme);
 console.log(`Rendered ${cards.length * 2} cards into profile/cards/ and wrote README.md.`);
