@@ -120,7 +120,6 @@ async function hero(th) {
   const ty = y0 + word.rows * cell + 60;
   c.add(c.text(640, ty, cfg.tagline, { size: 27, weight: 500, anchor: 'middle', cls: c.fx(0.35) }));
   c.add(c.text(640, ty + 38, `${cfg.location} · ${cfg.openTo}`, { size: 19, fill: th.muted, anchor: 'middle', cls: c.fx(0.5) }));
-  c.add(`<path d="M0 312 C 260 300, 420 250, 700 262 S 1100 230, 1280 214" fill="none" stroke="${th.accent}" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="4 8"/>`);
   return c;
 }
 
