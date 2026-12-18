@@ -1,8 +1,6 @@
 // Draws every card in light and dark into profile/cards/ and writes README.md.
 import { mkdir, readFile, writeFile, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
 import { Card, SANS_W, esc, fit, mix, ramp, rng, contrast, r2 } from './lib/svg.mjs';
 import { pixelWord } from './lib/pixelfont.mjs';
 import { icon, brandColor } from './lib/icons.mjs';
@@ -81,57 +79,8 @@ function theme(mode) {
     hot: dark ? '#FFFFFF' : '#083344',
     panel: dark ? mix(c.card, c.text, 0.035) : mix(c.card, '#FFFFFF', 0.7),
     dot: mix(c.card, c.text, dark ? 0.1 : 0.12),
-    face: ramp([sq[1], sq[2], sq[3], sq[4]], 7),
     lang: [sq[3], sq[4], sq[2], c.text, sq[1], c.muted],
   };
-}
-
-// ---------- photo ----------
-async function faceGrid() {
-  const N = 40;
-  const { left, top, size } = cfg.photo.crop;
-  const { data: px } = await sharp(fileURLToPath(new URL(cfg.photo.path, ROOT)))
-    .flatten({ background: '#000000' })
-    .extract({ left, top, width: size, height: size })
-    .resize(N, N, { kernel: 'lanczos3' })
-    .removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const lum = [], col = [];
-  for (let i = 0; i < N * N; i++) {
-    const [r, g, b] = [px[i * 3], px[i * 3 + 1], px[i * 3 + 2]];
-    col.push([r, g, b]);
-    lum.push(0.2126 * r + 0.7152 * g + 0.0722 * b);
-  }
-  // Background: flood fill from the border over pixels close to the border's median colour.
-  const border = [];
-  for (let k = 0; k < N; k++) border.push(k, (N - 1) * N + k, k * N, k * N + N - 1);
-  const med = [0, 1, 2].map((ch) => border.map((i) => col[i][ch]).sort((a, b) => a - b)[border.length >> 1]);
-  const near = (i) => Math.hypot(...col[i].map((v, ch) => v - med[ch])) < 34;
-  const bg = new Uint8Array(N * N);
-  const stack = border.filter(near);
-  for (const i of stack) bg[i] = 1;
-  while (stack.length) {
-    const i = stack.pop(), x = i % N, y = (i / N) | 0;
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const nx = x + dx, ny = y + dy, j = ny * N + nx;
-      if (nx >= 0 && ny >= 0 && nx < N && ny < N && !bg[j] && near(j)) { bg[j] = 1; stack.push(j); }
-    }
-  }
-  // Drop lone foreground pixels (noise at the edge of the background).
-  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < N * N; i++) {
-    if (bg[i]) continue;
-    const x = i % N, y = (i / N) | 0;
-    let n = 0;
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {
-      const nx = x + dx, ny = y + dy;
-      if (nx >= 0 && ny >= 0 && nx < N && ny < N && !bg[ny * N + nx]) n++;
-    }
-    if (n <= 2) bg[i] = 1;
-  }
-  // 7 levels by brightness rank, so the face uses the whole range.
-  const fg = lum.map((l, i) => [l, i]).filter(([, i]) => !bg[i]).sort((a, b) => a[0] - b[0]);
-  const level = new Int8Array(N * N).fill(-1);
-  fg.forEach(([, i], k) => { level[i] = Math.min(6, Math.floor((k / fg.length) * 7)); });
-  return { N, level };
 }
 
 /** Pixel-font word as merged horizontal runs (no fill, so <use> can colour it). */
@@ -170,12 +119,12 @@ async function hero(th) {
 
   const ty = y0 + word.rows * cell + 60;
   c.add(c.text(640, ty, cfg.tagline, { size: 27, weight: 500, anchor: 'middle', cls: c.fx(0.35) }));
-  c.add(c.text(640, ty + 38, cfg.location, { size: 19, fill: th.muted, anchor: 'middle', cls: c.fx(0.5) }));
+  c.add(c.text(640, ty + 38, `${cfg.location} · ${cfg.openTo}`, { size: 19, fill: th.muted, anchor: 'middle', cls: c.fx(0.5) }));
   c.add(`<path d="M0 312 C 260 300, 420 250, 700 262 S 1100 230, 1280 214" fill="none" stroke="${th.accent}" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="4 8"/>`);
   return c;
 }
 
-async function about(th, face) {
+async function about(th) {
   const A = cfg.about;
   const LH = 31, GAP = 14, MAXC = 58;
   const q = (s) => `"${s}"`;
@@ -236,17 +185,53 @@ async function about(th, face) {
     c.add(`<g class="${c.fx(0.55 + i * 0.1)}">${g}</g>`);
   });
 
-  // Portrait: the photo as a 40 x 40 grid of contribution squares.
-  const ph = tilesY - 16 - 24;
-  let p = c.panel(820, 24, 436, ph);
-  const { N, level } = face;
-  const cell = Math.floor(Math.min(436 - 48, ph - 48) / N * 10) / 10;
-  const fx0 = 820 + (436 - N * cell) / 2, fy0 = 24 + (ph - N * cell) / 2;
-  for (let yy = 0; yy < N; yy++) for (let xx = 0; xx < N; xx++) {
-    const L = level[yy * N + xx];
-    if (L < 0) continue;
-    p += `<rect x="${r2(fx0 + xx * cell)}" y="${r2(fy0 + yy * cell)}" width="${r2(cell - 1.2)}" height="${r2(cell - 1.2)}" rx="1.6" fill="${th.face[th.mode === 'dark' ? L : 6 - L]}"/>`;
+  // Terminal: code rain on top, commands typed in a loop below.
+  const ph = tilesY - 16 - 24, px = 820, pw = 436, T = 14;
+  let p = c.panel(px, 24, pw, ph);
+  [th.accent, th.sq[2], th.muted].forEach((f, i) => { p += `<circle cx="${px + 28 + i * 20}" cy="52" r="6" fill="${f}"/>`; });
+  p += c.text(px + pw - 28, 57, '~/lab — zsh', { size: 14, fill: th.muted, anchor: 'end', font: 'mono' });
+  const rainY = 74, rainH = 112, rows = 9, lh = 15;
+  c.def(`<clipPath id="rain"><rect x="${px + 1}" y="${rainY}" width="${pw - 2}" height="${rainH}"/></clipPath>`);
+  c.css(`@keyframes fall{from{transform:translateY(-${rows * lh}px)}to{transform:translateY(${rainH + rows * lh}px)}}`);
+  const rr = rng('rain:' + th.mode), GL = '01{}[]<>/=;$#ABCDEF';
+  let rain = '';
+  for (let x = px + 22, i = 0; x < px + pw - 14; x += 17, i++) {
+    const dur = r2(2.6 + rr() * 4), delay = r2(-rr() * dur);
+    let col = '';
+    for (let k = 0; k < rows; k++) {
+      const ch = GL[Math.floor(rr() * GL.length)];
+      c.use('mono', 400, ch);
+      col += `<tspan x="${x}" dy="${k ? lh : 0}" fill="${k === rows - 1 ? th.text : th.accent}" fill-opacity="${r2(0.12 + 0.88 * (k / (rows - 1)) ** 2)}">${esc(ch)}</tspan>`;
+    }
+    c.css(`.rc${i}{animation:fall ${dur}s linear ${delay}s infinite}`);
+    rain += `<text y="${rainY}" font-size="14" class="m rc${i}">${col}</text>`;
   }
+  p += `<g clip-path="url(#rain)">${rain}</g><line x1="${px}" y1="${rainY + rainH + 0.5}" x2="${px + pw}" y2="${rainY + rainH + 0.5}" stroke="${th.border}"/>`;
+
+  // Typed lines: a cover rect over each line shrinks away (steps per character), then everything resets.
+  const pct = (t) => r2(Math.min(100, (t / T) * 100)) + '%';
+  const term = [];
+  for (const l of cfg.terminal) { term.push({ t: l.cmd, cmd: true }); if (l.out) term.push({ t: l.out }); }
+  term.push({ t: '', cmd: true, last: true });
+  const fsz = 13.5, cw = fsz * 0.6, tx = px + 24;
+  let t = 0.6, ty = rainY + rainH + 32;
+  term.forEach((l, i) => {
+    const typedCmd = l.cmd && !l.last;
+    const runs = l.cmd ? [{ t: '$ ', fill: th.accent, weight: 700 }, { t: l.t }] : [{ t: l.t, fill: th.muted }];
+    const n = (l.cmd ? 2 : 0) + l.t.length;
+    const d = typedCmd ? Math.max(0.3, l.t.length * 0.045) : 0.05;
+    p += c.runs(tx, ty, runs, { size: fsz });
+    if (l.last) p += `<rect x="${r2(tx + 2 * cw + 2)}" y="${ty - 12}" width="8" height="15" fill="${th.accent}" class="blink"/>`;
+    const steps = typedCmd ? `;animation-timing-function:steps(${l.t.length},end)` : '';
+    c.css(`@keyframes tl${i}{0%,${pct(t)}{transform:scaleX(1)${steps}}${pct(t + d)},${pct(T - 0.8)}{transform:scaleX(0)}${pct(T - 0.75)},100%{transform:scaleX(1)}}` +
+      `.tl${i}{transform:scaleX(0);transform-box:fill-box;transform-origin:right center;animation:tl${i} ${T}s infinite}`);
+    // The prompt "$ " of a typed command shows first; the cover hides only the command text.
+    const cx = tx + (typedCmd ? 2 * cw : 0) - 1, cwid = n * cw + (l.last ? 14 : 6) - (typedCmd ? 2 * cw : 0);
+    p += `<rect x="${r2(cx)}" y="${ty - 15}" width="${r2(cwid)}" height="21" fill="${th.panel}" class="tl${i}"/>`;
+    t += d + (l.cmd ? 0.55 : 0.35);
+    ty += 24;
+  });
+  c.css('@keyframes bl{50%{opacity:0}}.blink{animation:bl 1s steps(1) infinite}');
   c.add(`<g class="${c.fx(0.3)}">${p}</g>`);
   return c;
 }
@@ -449,14 +434,13 @@ async function flagship(th) {
 }
 
 // ---------- write ----------
-const face = await faceGrid();
 const outDir = P('profile/cards/');
 await mkdir(outDir, { recursive: true });
 for (const f of await readdir(outDir)) if (f.endsWith('.svg')) await rm(new URL(f, outDir));
 
 const cards = [
   ['hero', hero],
-  ['about', (th) => about(th, face)],
+  ['about', about],
   ['stack', stack],
   ['analytics', analytics],
   ['calendar', calendar],
@@ -563,6 +547,8 @@ ${cfg.education.map(([deg, school]) => `- **${deg}**, ${school}`).join('\n')}
 <br>
 
 <div align="center">
+
+${cfg.openTo}.
 
 Email **[${cfg.email}](mailto:${cfg.email})** &nbsp;·&nbsp; demos on **[Hugging Face](https://huggingface.co/parthiv404)**
 

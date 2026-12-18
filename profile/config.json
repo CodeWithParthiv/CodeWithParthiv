@@ -3,14 +3,6 @@
   "name": "PARTHIV MAJUMDAR",
   "tagline": "AI Engineer · GenAI · LLMs · RAG · Computer Vision",
   "location": "Chennai, India",
-  "photo": {
-    "path": "profile/assets/photo.png",
-    "crop": {
-      "left": 235,
-      "top": 135,
-      "size": 370
-    }
-  },
   "badges": [
     {
       "label": "LinkedIn",
@@ -75,6 +67,14 @@
           "Hugging Face",
           "LangChain"
         ]
+      ],
+      null,
+      [
+        "openTo",
+        [
+          "remote roles",
+          "freelance work"
+        ]
       ]
     ],
     "quote": [
@@ -83,16 +83,16 @@
     ],
     "tiles": [
       {
-        "value": "-63%",
-        "label": "hallucinations in VisionVoice"
+        "value": "10+",
+        "label": "projects built and shipped"
       },
       {
-        "value": "86.8%",
-        "label": "heart-disease model accuracy"
+        "value": "4+",
+        "label": "years in software"
       },
       {
-        "value": "2",
-        "label": "internships, ML + data"
+        "value": "12+",
+        "label": "freelance projects"
       },
       {
         "value": "M.Tech",
@@ -356,5 +356,26 @@
         "#A5F3FC"
       ]
     }
-  }
+  },
+  "openTo": "Open to remote roles and freelance work",
+  "terminal": [
+    {
+      "cmd": "git clone github.com/CodeWithParthiv/VisionVoice"
+    },
+    {
+      "cmd": "pip install -r requirements.txt"
+    },
+    {
+      "cmd": "python train.py --epochs 20",
+      "out": "  epoch 20/20  loss 0.087  acc 0.94"
+    },
+    {
+      "cmd": "python app.py --serve",
+      "out": "  * Running on http://127.0.0.1:5000"
+    },
+    {
+      "cmd": "git push origin main",
+      "out": "  main -> main  shipped"
+    }
+  ]
 }

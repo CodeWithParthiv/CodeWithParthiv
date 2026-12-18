@@ -85,7 +85,11 @@ export class Card {
     this.defs = [];
     this.chars = new Map();
     this.delays = new Set();
+    this.rawCss = [];
   }
+
+  /** Extra CSS rules (looping animations). Resting state must be the finished look. */
+  css(s) { this.rawCss.push(s); return this; }
 
   add(s) { this.parts.push(s); return this; }
   def(s) { this.defs.push(s); return this; }
@@ -144,7 +148,7 @@ export class Card {
       'text{font-family:INT,ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}' +
       '.m{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}' +
       '@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}' +
-      [...this.delays].sort((a, b) => a - b).map((k) => `.f${k}{animation:up .7s cubic-bezier(.2,.7,.2,1) ${k / 20}s both}`).join('') +
+      [...this.delays].sort((a, b) => a - b).map((k) => `.f${k}{animation:up .7s cubic-bezier(.2,.7,.2,1) ${k / 20}s both}`).join('') + this.rawCss.join('') +
       '@media (prefers-reduced-motion:reduce){*{animation:none!important}}';
     const { w, h, th } = this;
     const dots = `<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="${th.dot}"/></pattern>`;

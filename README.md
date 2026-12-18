@@ -14,7 +14,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
-  <img alt="About parthiv: role: AI Engineer; base: Chennai, India; studying: M.Tech CSE @ SRMIST; flagship: VisionVoice; standard: If it hallucinates, it does not ship; builds: LLM apps, RAG pipelines, AI agents, vision models; stack: PyTorch, Hugging Face, LangChain. -63% hallucinations in VisionVoice; 86.8% heart-disease model accuracy; 2 internships, ML + data; M.Tech CSE @ SRMIST." src="profile/cards/about-light.svg" width="100%">
+  <img alt="About parthiv: role: AI Engineer; base: Chennai, India; studying: M.Tech CSE @ SRMIST; flagship: VisionVoice; standard: If it hallucinates, it does not ship; builds: LLM apps, RAG pipelines, AI agents, vision models; stack: PyTorch, Hugging Face, LangChain; openTo: remote roles, freelance work. 10+ projects built and shipped; 4+ years in software; 12+ freelance projects; M.Tech CSE @ SRMIST." src="profile/cards/about-light.svg" width="100%">
 </picture>
 
 ## Tech stack
@@ -28,14 +28,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/analytics-dark.svg">
-  <img alt="GitHub analytics for CodeWithParthiv: 27 contributions in the last year, 29 public repos, 227 commits, 2 stars, languages by code size and contributions per week. Rebuilt daily from the GitHub API." src="profile/cards/analytics-light.svg" width="100%">
+  <img alt="GitHub analytics for CodeWithParthiv: 25 contributions in the last year, 29 public repos, 225 commits, 2 stars, languages by code size and contributions per week. Rebuilt daily from the GitHub API." src="profile/cards/analytics-light.svg" width="100%">
 </picture>
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/calendar-dark.svg">
-  <img alt="3D contribution calendar for the last year: 27 contributions on 10 active days. Best streak 32 days, highest in a day 9. Rebuilt daily from the GitHub API." src="profile/cards/calendar-light.svg" width="100%">
+  <img alt="3D contribution calendar for the last year: 25 contributions on 9 active days. Best streak 32 days, highest in a day 7. Rebuilt daily from the GitHub API." src="profile/cards/calendar-light.svg" width="100%">
 </picture>
 
 ## Flagship · VisionVoice
@@ -110,6 +110,8 @@
 <br>
 
 <div align="center">
+
+Open to remote roles and freelance work.
 
 Email **[parthibmajumdar83@gmail.com](mailto:parthibmajumdar83@gmail.com)** &nbsp;·&nbsp; demos on **[Hugging Face](https://huggingface.co/parthiv404)**
 
