@@ -11,8 +11,8 @@
 
   "about": [
     { "message": "feat: learning by building, one Python project at a time", "date": "now" },
+    { "message": "ship: VisionVoice, offline image-to-speech with a fact-checker", "date": "Nov 2026" },
     { "message": "learn: git workflows and branching in mastering_git", "date": "Mar 2026" },
-    { "message": "ship: house price predictor, scikit-learn + Flask", "date": "Aug 2025" },
     { "message": "init: first commits, small games in C", "date": "May 2023" }
   ],
 
@@ -37,11 +37,11 @@
 
   "projects": [
     {
-      "name": "House-Price-Prediction",
-      "url": "https://github.com/CodeWithParthiv/House-Price-Prediction",
-      "description": "End-to-end ML app that predicts house prices, from data preprocessing and model training to a Flask web app.",
+      "name": "VisionVoice",
+      "url": "https://github.com/CodeWithParthiv/VisionVoice",
+      "description": "Offline AI that describes photos out loud and fact-checks itself, cutting hallucinated objects from 18.1% to 6.7%.",
       "language": "Python",
-      "tags": ["flask", "numpy", "joblib"]
+      "tags": ["pytorch", "llm", "text-to-speech"]
     },
     {
       "name": "Student-Performance-Predictor",

@@ -3,23 +3,23 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="PARTHIV: AI Engineer"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About: feat: learning by building, one Python project at a time; learn: git workflows and branching in mastering_git; ship: house price predictor, scikit-learn + Flask; init: first commits, small games in C"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About: feat: learning by building, one Python project at a time; ship: VisionVoice, offline image-to-speech with a fact-checker; learn: git workflows and branching in mastering_git; init: first commits, small games in C"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, Java, C++, JavaScript, Pandas, NumPy, scikit-learn, TensorFlow, Matplotlib, Jupyter, Flask, Django, PostgreSQL, MongoDB, Power BI, Tableau"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 219 commits, 1 prs, 0 issues, 4 stars, 28 repos"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by code size: Jupyter Notebook 55.3%, HTML 13.1%, JavaScript 12.3%, Python 8.9%, Java 6.3%, Other 4.1%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 221 commits, 1 prs, 0 issues, 4 stars, 29 repos"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by code size: Jupyter Notebook 52.1%, Python 13.6%, HTML 12.3%, JavaScript 11.6%, Java 5.9%, Other 4.5%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: 250 total, current streak 1 days, longest streak 32 days"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: 253 total, current streak 2 days, longest streak 32 days"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projects"></picture>
 </p>
 <p align="center">
-  <a href="https://github.com/CodeWithParthiv/House-Price-Prediction"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="Project House-Price-Prediction: End-to-end ML app that predicts house prices, from data preprocessing and model training to a Flask web app."></picture></a>
+  <a href="https://github.com/CodeWithParthiv/VisionVoice"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="Project VisionVoice: Offline AI that describes photos out loud and fact-checks itself, cutting hallucinated objects from 18.1% to 6.7%."></picture></a>
   <a href="https://github.com/CodeWithParthiv/Student-Performance-Predictor"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="Project Student-Performance-Predictor: ML web app that predicts whether a student will pass or fail from their study data."></picture></a>
   <a href="https://github.com/CodeWithParthiv/Footy-Metrics"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="Project Footy-Metrics: Python app that analyses football player performance in single matches and across a season."></picture></a>
   <a href="https://github.com/CodeWithParthiv/business-sales-analytics"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="Project business-sales-analytics: Analyses retail sales data to find trends and turn them into business insights."></picture></a>
