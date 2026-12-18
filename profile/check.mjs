@@ -17,7 +17,7 @@ for (const f of files) {
   if (/:hover/.test(svg)) problems.push('uses :hover');
   if (/(href|src)\s*=\s*"(?!#|data:)/i.test(svg)) problems.push('links to an outside file');
   if (/url\((?!#|data:)/.test(svg)) problems.push('loads an outside url()');
-  if (!/@font-face\{font-family:JBM/.test(svg)) problems.push('no embedded font');
+  if (!/@font-face\{font-family:(JBM|INT)/.test(svg)) problems.push('no embedded font');
   if (!/<title>/.test(svg)) problems.push('no <title>');
   if (!/prefers-reduced-motion/.test(svg)) problems.push('no reduced-motion rule');
   try {

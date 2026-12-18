@@ -9,7 +9,8 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const PORT = Number(process.env.PORT) || 4173;
 const TYPES = { '.svg': 'image/svg+xml', '.png': 'image/png', '.html': 'text/html; charset=utf-8' };
 
-const PIC = /<picture><source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)"><img src="([^"]+)"/g;
+// Markdown between the cards is shown as raw text; this preview is for the cards.
+const PIC = /<picture>\s*<source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)">\s*<img alt="[^"]*" src="([^"]+)"/g;
 
 async function page() {
   const md = await readFile(ROOT + 'README.md', 'utf8');

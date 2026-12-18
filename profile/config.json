@@ -1,7 +1,7 @@
 {
   "username": "CodeWithParthiv",
-  "name": "PARTHIV",
-  "role": "AI Engineer · GenAI · LLMs",
+  "name": "PARTHIV MAJUMDAR",
+  "tagline": "AI Engineer · GenAI · LLMs · RAG · Computer Vision",
   "location": "Chennai, India",
   "photo": {
     "path": "profile/assets/photo.png",
@@ -11,163 +11,321 @@
       "size": 370
     }
   },
-  "about": [
-    {
-      "message": "study: M.Tech CSE @ SRMIST, deep in GenAI, LLMs, RAG and AI agents",
-      "date": "now"
-    },
-    {
-      "message": "ship: VisionVoice, offline image-to-speech, hallucinations 18.1% -> 6.7%",
-      "date": "Nov 2026"
-    },
-    {
-      "message": "intern: ML Engineer @ Euphoria GenX, heart disease model, 86.8% acc",
-      "date": "Jun 2025"
-    },
-    {
-      "message": "intern: Data Analyst @ Globsyn, Power BI + DAX sales dashboards",
-      "date": "Jun 2024"
-    },
-    {
-      "message": "init: first commits, small games in C",
-      "date": "May 2023"
-    }
-  ],
-  "stack": [
-    {
-      "name": "Python",
-      "icon": "python"
-    },
-    {
-      "name": "PyTorch",
-      "icon": "pytorch"
-    },
-    {
-      "name": "Hugging Face",
-      "icon": "huggingface"
-    },
-    {
-      "name": "LangChain",
-      "icon": "langchain"
-    },
-    {
-      "name": "TensorFlow",
-      "icon": "tensorflow"
-    },
-    {
-      "name": "scikit-learn",
-      "icon": "scikitlearn"
-    },
-    {
-      "name": "Pandas",
-      "icon": "pandas"
-    },
-    {
-      "name": "NumPy",
-      "icon": "numpy"
-    },
-    {
-      "name": "Streamlit",
-      "icon": "streamlit"
-    },
-    {
-      "name": "Flask",
-      "icon": "flask"
-    },
-    {
-      "name": "Jupyter",
-      "icon": "jupyter"
-    },
-    {
-      "name": "Matplotlib",
-      "icon": "matplotlib"
-    },
-    {
-      "name": "PostgreSQL",
-      "icon": "postgresql"
-    },
-    {
-      "name": "Power BI",
-      "icon": "powerbi"
-    },
-    {
-      "name": "Tableau",
-      "icon": "tableau"
-    },
-    {
-      "name": "Java",
-      "icon": "java"
-    }
-  ],
-  "projects": [
-    {
-      "name": "VisionVoice",
-      "url": "https://github.com/CodeWithParthiv/VisionVoice",
-      "description": "Offline AI that describes photos out loud and fact-checks itself, cutting hallucinated objects from 18.1% to 6.7%.",
-      "language": "Python",
-      "tags": [
-        "pytorch",
-        "llm",
-        "text-to-speech"
-      ]
-    },
-    {
-      "name": "Student-Performance-Predictor",
-      "url": "https://github.com/CodeWithParthiv/Student-Performance-Predictor",
-      "description": "ML web app that predicts whether a student will pass or fail from their study data.",
-      "language": "Python",
-      "tags": [
-        "machine-learning",
-        "linear-regression"
-      ]
-    },
-    {
-      "name": "Footy-Metrics",
-      "url": "https://github.com/CodeWithParthiv/Footy-Metrics",
-      "description": "Python app that analyses football player performance in single matches and across a season.",
-      "language": "Python",
-      "tags": [
-        "data-analysis",
-        "sports"
-      ]
-    },
-    {
-      "name": "business-sales-analytics",
-      "url": "https://github.com/CodeWithParthiv/business-sales-analytics",
-      "description": "Analyses retail sales data to find trends and turn them into business insights.",
-      "language": "Python",
-      "tags": [
-        "data-analysis",
-        "retail"
-      ]
-    }
-  ],
-  "links": [
-    {
-      "label": "Instagram",
-      "icon": "instagram",
-      "handle": "@parthivv.v_",
-      "url": "https://www.instagram.com/parthivv.v_"
-    },
-    {
-      "label": "GitHub",
-      "icon": "github",
-      "handle": "@CodeWithParthiv",
-      "url": "https://github.com/CodeWithParthiv"
-    },
+  "badges": [
     {
       "label": "LinkedIn",
-      "icon": "linkedin",
-      "handle": "parthiv-majumdar",
+      "logo": "linkedin",
       "url": "https://www.linkedin.com/in/parthiv-majumdar-524046238"
     },
     {
+      "label": "Hugging Face",
+      "logo": "huggingface",
+      "url": "https://huggingface.co/parthiv404"
+    },
+    {
       "label": "Email",
-      "icon": "email",
-      "handle": "parthibmajumdar83@gmail.com",
+      "logo": "gmail",
       "url": "mailto:parthibmajumdar83@gmail.com"
+    },
+    {
+      "label": "Instagram",
+      "logo": "instagram",
+      "url": "https://www.instagram.com/parthivv.v_"
     }
   ],
+  "about": {
+    "variable": "parthiv",
+    "fields": [
+      [
+        "role",
+        "AI Engineer"
+      ],
+      [
+        "base",
+        "Chennai, India"
+      ],
+      [
+        "studying",
+        "M.Tech CSE @ SRMIST"
+      ],
+      null,
+      [
+        "flagship",
+        "VisionVoice"
+      ],
+      [
+        "standard",
+        "If it hallucinates, it does not ship"
+      ],
+      null,
+      [
+        "builds",
+        [
+          "LLM apps",
+          "RAG pipelines",
+          "AI agents",
+          "vision models"
+        ]
+      ],
+      null,
+      [
+        "stack",
+        [
+          "PyTorch",
+          "Hugging Face",
+          "LangChain"
+        ]
+      ]
+    ],
+    "quote": [
+      "Models that see and speak.",
+      "And check their own work."
+    ],
+    "tiles": [
+      {
+        "value": "-63%",
+        "label": "hallucinations in VisionVoice"
+      },
+      {
+        "value": "86.8%",
+        "label": "heart-disease model accuracy"
+      },
+      {
+        "value": "2",
+        "label": "internships, ML + data"
+      },
+      {
+        "value": "M.Tech",
+        "label": "CSE @ SRMIST",
+        "highlight": true
+      }
+    ]
+  },
+  "stack": [
+    {
+      "group": "Languages",
+      "items": [
+        {
+          "name": "Python",
+          "icon": "python"
+        },
+        {
+          "name": "Java",
+          "icon": "java"
+        },
+        {
+          "name": "C",
+          "icon": "c"
+        },
+        {
+          "name": "C++",
+          "icon": "cplusplus"
+        },
+        {
+          "name": "JavaScript",
+          "icon": "javascript"
+        },
+        {
+          "name": "HTML",
+          "icon": "html5"
+        }
+      ]
+    },
+    {
+      "group": "AI & ML",
+      "items": [
+        {
+          "name": "PyTorch",
+          "icon": "pytorch"
+        },
+        {
+          "name": "TensorFlow",
+          "icon": "tensorflow"
+        },
+        {
+          "name": "Hugging Face",
+          "icon": "huggingface"
+        },
+        {
+          "name": "LangChain",
+          "icon": "langchain"
+        },
+        {
+          "name": "scikit-learn",
+          "icon": "scikitlearn"
+        }
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        {
+          "name": "Pandas",
+          "icon": "pandas"
+        },
+        {
+          "name": "NumPy",
+          "icon": "numpy"
+        },
+        {
+          "name": "Matplotlib",
+          "icon": "matplotlib"
+        },
+        {
+          "name": "Jupyter",
+          "icon": "jupyter"
+        },
+        {
+          "name": "Power BI",
+          "icon": "powerbi"
+        },
+        {
+          "name": "Tableau",
+          "icon": "tableau"
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql"
+        }
+      ]
+    },
+    {
+      "group": "Apps & tools",
+      "items": [
+        {
+          "name": "Streamlit",
+          "icon": "streamlit"
+        },
+        {
+          "name": "Flask",
+          "icon": "flask"
+        },
+        {
+          "name": "Django",
+          "icon": "django"
+        },
+        {
+          "name": "Git",
+          "icon": "git"
+        },
+        {
+          "name": "GitHub",
+          "icon": "github"
+        }
+      ]
+    }
+  ],
+  "flagship": {
+    "name": "VisionVoice",
+    "title": "Grounded, offline image-to-speech",
+    "url": "https://github.com/CodeWithParthiv/VisionVoice",
+    "demo": "https://huggingface.co/spaces/parthiv404/VisionVoice",
+    "summary": "Turns any photo into a short spoken description, fully offline, and fact-checks the text before it is spoken.",
+    "label": "RUNS FULLY OFFLINE · RTX 3050 LAPTOP GPU OR CPU",
+    "steps": [
+      {
+        "title": "Photo",
+        "sub": "any image"
+      },
+      {
+        "title": "GIT-base",
+        "sub": "captioning"
+      },
+      {
+        "title": "DETR",
+        "sub": "object detection"
+      },
+      {
+        "title": "Qwen2.5-1.5B",
+        "sub": "narration"
+      },
+      {
+        "title": "Grounded check",
+        "sub": "drops unseen objects",
+        "highlight": true
+      },
+      {
+        "title": "MMS-VITS",
+        "sub": "text-to-speech"
+      }
+    ],
+    "bullets": [
+      "Grounded Narrative Verification flags any object the language model mentions that the detector did not find, asks for a rewrite, and removes sentences that still mention it",
+      "Hallucinated descriptions **18.1% → 6.7%**, stories **16.7% → 4.5%** on 500 COCO images (p < 0.001, McNemar), held across three language models",
+      "**2.4 s** per spoken description on an RTX 3050 laptop GPU with 3.9 GB of GPU memory; also runs on CPU"
+    ],
+    "tags": [
+      "Computer vision",
+      "LLMs",
+      "Hallucination",
+      "Text-to-speech",
+      "Offline AI"
+    ]
+  },
+  "experience": [
+    {
+      "year": "2025",
+      "role": "Machine Learning Engineer Intern · Euphoria GenX",
+      "note": "Heart disease prediction: Random Forest at 86.8% accuracy, data to working system."
+    },
+    {
+      "year": "2024",
+      "role": "Data Analyst Intern · Globsyn Business School",
+      "note": "Power BI dashboards with DAX, sales trend analysis, Tableau for exploration."
+    },
+    {
+      "year": "2022",
+      "role": "Mobile Gaming Content Creator & Blogger",
+      "note": "Videos and blogs on mobile games, alongside B.Tech."
+    }
+  ],
+  "education": [
+    [
+      "M.Tech, Computer Science & Engineering",
+      "SRM Institute of Science and Technology, Chennai"
+    ]
+  ],
+  "projects": [
+    {
+      "group": "Machine learning",
+      "items": [
+        {
+          "name": "House-Price-Prediction",
+          "what": "End-to-end ML app that predicts house prices, served with Flask"
+        },
+        {
+          "name": "Student-Performance-Predictor",
+          "what": "ML web app that predicts pass or fail from study data"
+        },
+        {
+          "name": "Customer-segmentation",
+          "what": "K-Means segmentation of mall customers with a Flask dashboard"
+        }
+      ]
+    },
+    {
+      "group": "Data & analytics",
+      "items": [
+        {
+          "name": "business-sales-analytics",
+          "what": "Retail sales data turned into trends and business insights"
+        },
+        {
+          "name": "Job-Market-Data-Analysis",
+          "what": "Power BI dashboard on what drives data-role salaries"
+        },
+        {
+          "name": "Footy-Metrics",
+          "what": "Football player performance across a match and a season"
+        },
+        {
+          "name": "Brokers-Advice",
+          "what": "SIP planner that writes a PDF investment report with a growth forecast"
+        }
+      ]
+    }
+  ],
+  "email": "parthibmajumdar83@gmail.com",
   "languages": {
     "exclude": []
   },
