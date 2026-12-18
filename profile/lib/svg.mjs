@@ -79,8 +79,8 @@ export const r2 = (n) => Math.round(n * 100) / 100;
  * finished card, so renderers without animation (and reduced motion) show everything.
  */
 export class Card {
-  constructor({ w, h, theme, title, frame = true }) {
-    Object.assign(this, { w, h, th: theme, title, frame });
+  constructor({ w, h, theme, title, frame = true, dots = true }) {
+    Object.assign(this, { w, h, th: theme, title, frame, dots });
     this.parts = [];
     this.defs = [];
     this.chars = new Map();
@@ -155,7 +155,7 @@ export class Card {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(this.title)}">` +
       `<title>${esc(this.title)}</title><style>${css}</style><defs>${dots}${this.defs.join('')}</defs>` +
       (this.frame ? `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="16" fill="${th.card}" stroke="${th.border}"/>` +
-        `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="16" fill="url(#dots)"/>` : '') +
+        (this.dots ? `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="16" fill="url(#dots)"/>` : '') : '') +
       this.parts.join('') + '</svg>';
   }
 }

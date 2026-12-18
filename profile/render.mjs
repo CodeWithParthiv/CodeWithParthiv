@@ -102,11 +102,38 @@ function pixelRuns(word, x0, y0, cell) {
 const iconRow = (c, x, y, key, label, o = {}) =>
   icon(key, x, y - 17, 21, o.iconFill ?? c.th.accent) + c.text(x + 34, y, label, { size: o.size ?? 18, fill: o.fill ?? c.th.text });
 
+/** Falling columns of code characters, clipped to a box. Resting state: columns sit still. */
+function codeRain(c, th, { id, x, y, w, h, step = 17, rows = 9, lh = 15, size = 14, min = 2.6, spread = 4 }) {
+  c.def(`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>`);
+  c.css(`@keyframes ${id}{from{transform:translateY(-${rows * lh}px)}to{transform:translateY(${h + rows * lh}px)}}`);
+  const rr = rng(id + ':' + th.mode), GL = '01{}[]<>/=;$#ABCDEF';
+  let out = '';
+  for (let cx = x + step / 2 + 4, i = 0; cx < x + w - 8; cx += step, i++) {
+    const dur = r2(min + rr() * spread), delay = r2(-rr() * dur);
+    let col = '';
+    for (let k = 0; k < rows; k++) {
+      const ch = GL[Math.floor(rr() * GL.length)];
+      c.use('mono', 400, ch);
+      col += `<tspan x="${r2(cx)}" dy="${k ? lh : 0}" fill="${k === rows - 1 ? th.text : th.accent}" fill-opacity="${r2(0.12 + 0.88 * (k / (rows - 1)) ** 2)}">${esc(ch)}</tspan>`;
+    }
+    c.css(`.${id}${i}{animation:${id} ${dur}s linear ${delay}s infinite}`);
+    out += `<text y="${y}" font-size="${size}" class="m ${id}${i}">${col}</text>`;
+  }
+  return `<g clip-path="url(#${id})">${out}</g>`;
+}
+
 // ---------- cards ----------
 async function hero(th) {
-  const c = new Card({ w: 1280, h: 330, theme: th, title: `${cfg.name}. ${cfg.tagline}. ${cfg.location}.` });
+  const c = new Card({ w: 1280, h: 330, theme: th, dots: false, title: `${cfg.name}. ${cfg.tagline}. ${cfg.location}.` });
   c.def(`<radialGradient id="glow" cx="88%" cy="0%" r="75%"><stop offset="0" stop-color="${th.accent}" stop-opacity="${th.mode === 'dark' ? 0.2 : 0.16}"/><stop offset="1" stop-color="${th.accent}" stop-opacity="0"/></radialGradient>`);
   c.add(`<rect x="1" y="1" width="1278" height="328" rx="16" fill="url(#glow)"/>`);
+  // Code rain rising out of a glow at the bottom edge, fading out towards the top.
+  const dark = th.mode === 'dark';
+  c.def(`<linearGradient id="up" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="${th.accent}" stop-opacity="${dark ? 0.22 : 0.18}"/><stop offset=".6" stop-color="${th.accent}" stop-opacity="0"/></linearGradient>` +
+    `<linearGradient id="fade" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
+    `<mask id="fadem" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="330"><rect width="1280" height="330" fill="url(#fade)"/></mask>`);
+  c.add(`<rect x="1" y="1" width="1278" height="328" rx="16" fill="url(#up)"/>`);
+  c.add(`<g mask="url(#fadem)" opacity="${dark ? 0.5 : 0.4}">${codeRain(c, th, { id: 'hr', x: 2, y: 2, w: 1276, h: 326, step: 22, rows: 12, lh: 16, size: 14, min: 4, spread: 5 })}</g>`);
   c.add(c.text(64, 62, '~/' + cfg.username.toLowerCase(), { size: 16, fill: th.muted, font: 'mono', cls: c.fx(0) }));
 
   const word = pixelWord(cfg.name);
@@ -189,23 +216,8 @@ async function about(th) {
   let p = c.panel(px, 24, pw, ph);
   [th.accent, th.sq[2], th.muted].forEach((f, i) => { p += `<circle cx="${px + 28 + i * 20}" cy="52" r="6" fill="${f}"/>`; });
   p += c.text(px + pw - 28, 57, '~/lab — zsh', { size: 14, fill: th.muted, anchor: 'end', font: 'mono' });
-  const rainY = 74, rainH = 112, rows = 9, lh = 15;
-  c.def(`<clipPath id="rain"><rect x="${px + 1}" y="${rainY}" width="${pw - 2}" height="${rainH}"/></clipPath>`);
-  c.css(`@keyframes fall{from{transform:translateY(-${rows * lh}px)}to{transform:translateY(${rainH + rows * lh}px)}}`);
-  const rr = rng('rain:' + th.mode), GL = '01{}[]<>/=;$#ABCDEF';
-  let rain = '';
-  for (let x = px + 22, i = 0; x < px + pw - 14; x += 17, i++) {
-    const dur = r2(2.6 + rr() * 4), delay = r2(-rr() * dur);
-    let col = '';
-    for (let k = 0; k < rows; k++) {
-      const ch = GL[Math.floor(rr() * GL.length)];
-      c.use('mono', 400, ch);
-      col += `<tspan x="${x}" dy="${k ? lh : 0}" fill="${k === rows - 1 ? th.text : th.accent}" fill-opacity="${r2(0.12 + 0.88 * (k / (rows - 1)) ** 2)}">${esc(ch)}</tspan>`;
-    }
-    c.css(`.rc${i}{animation:fall ${dur}s linear ${delay}s infinite}`);
-    rain += `<text y="${rainY}" font-size="14" class="m rc${i}">${col}</text>`;
-  }
-  p += `<g clip-path="url(#rain)">${rain}</g><line x1="${px}" y1="${rainY + rainH + 0.5}" x2="${px + pw}" y2="${rainY + rainH + 0.5}" stroke="${th.border}"/>`;
+  const rainY = 74, rainH = 112;
+  p += codeRain(c, th, { id: 'rain', x: px + 1, y: rainY, w: pw - 2, h: rainH }) + `<line x1="${px}" y1="${rainY + rainH + 0.5}" x2="${px + pw}" y2="${rainY + rainH + 0.5}" stroke="${th.border}"/>`;
 
   // Typed lines: a cover rect over each line shrinks away (steps per character), then everything resets.
   const pct = (t) => r2(Math.min(100, (t / T) * 100)) + '%';
