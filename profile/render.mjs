@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
-import { Card, CHAR_W, esc, fit, wrap, ramp, rng } from './lib/svg.mjs';
+import { Card, CHAR_W, esc, fit, wrap, ramp, mix, rng } from './lib/svg.mjs';
 import { pixelWord } from './lib/pixelfont.mjs';
 import { icon, hasIcon, STAR_PATH } from './lib/icons.mjs';
 
@@ -70,7 +70,7 @@ function theme(mode) {
     // 7 shades for the face, from faint to strong.
     face: ramp([sq[1], sq[2], sq[3], sq[4]], 7),
     // 6 language shades, strongest first.
-    lang: ramp(mode === 'dark' ? ['#FFC2C3', sq[4], sq[3], sq[2], sq[1]] : ['#5E0609', sq[4], sq[3], sq[2], sq[1]], 6),
+    lang: ramp([mix(sq[4], mode === 'dark' ? '#FFFFFF' : '#000000', 0.5), sq[4], sq[3], sq[2], sq[1]], 6),
   };
 }
 

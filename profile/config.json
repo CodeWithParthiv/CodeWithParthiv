@@ -1,88 +1,202 @@
 {
   "username": "CodeWithParthiv",
   "name": "PARTHIV",
-  "role": "AI Engineer",
-  "location": "Kolkata, India",
-
+  "role": "AI Engineer · GenAI · LLMs",
+  "location": "Chennai, India",
   "photo": {
     "path": "profile/assets/photo.png",
-    "crop": { "left": 235, "top": 135, "size": 370 }
+    "crop": {
+      "left": 235,
+      "top": 135,
+      "size": 370
+    }
   },
-
   "about": [
-    { "message": "feat: learning by building, one Python project at a time", "date": "now" },
-    { "message": "ship: VisionVoice, offline image-to-speech with a fact-checker", "date": "Nov 2026" },
-    { "message": "learn: git workflows and branching in mastering_git", "date": "Mar 2026" },
-    { "message": "init: first commits, small games in C", "date": "May 2023" }
+    {
+      "message": "study: M.Tech CSE @ SRMIST, deep in GenAI, LLMs, RAG and AI agents",
+      "date": "now"
+    },
+    {
+      "message": "ship: VisionVoice, offline image-to-speech, hallucinations 18.1% -> 6.7%",
+      "date": "Nov 2026"
+    },
+    {
+      "message": "intern: ML Engineer @ Euphoria GenX, heart disease model, 86.8% acc",
+      "date": "Jun 2025"
+    },
+    {
+      "message": "intern: Data Analyst @ Globsyn, Power BI + DAX sales dashboards",
+      "date": "Jun 2024"
+    },
+    {
+      "message": "init: first commits, small games in C",
+      "date": "May 2023"
+    }
   ],
-
   "stack": [
-    { "name": "Python", "icon": "python" },
-    { "name": "Java", "icon": "java" },
-    { "name": "C++", "icon": "cplusplus" },
-    { "name": "JavaScript", "icon": "javascript" },
-    { "name": "Pandas", "icon": "pandas" },
-    { "name": "NumPy", "icon": "numpy" },
-    { "name": "scikit-learn", "icon": "scikitlearn" },
-    { "name": "TensorFlow", "icon": "tensorflow" },
-    { "name": "Matplotlib", "icon": "matplotlib" },
-    { "name": "Jupyter", "icon": "jupyter" },
-    { "name": "Flask", "icon": "flask" },
-    { "name": "Django", "icon": "django" },
-    { "name": "PostgreSQL", "icon": "postgresql" },
-    { "name": "MongoDB", "icon": "mongodb" },
-    { "name": "Power BI", "icon": "powerbi" },
-    { "name": "Tableau", "icon": "tableau" }
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "PyTorch",
+      "icon": "pytorch"
+    },
+    {
+      "name": "Hugging Face",
+      "icon": "huggingface"
+    },
+    {
+      "name": "LangChain",
+      "icon": "langchain"
+    },
+    {
+      "name": "TensorFlow",
+      "icon": "tensorflow"
+    },
+    {
+      "name": "scikit-learn",
+      "icon": "scikitlearn"
+    },
+    {
+      "name": "Pandas",
+      "icon": "pandas"
+    },
+    {
+      "name": "NumPy",
+      "icon": "numpy"
+    },
+    {
+      "name": "Streamlit",
+      "icon": "streamlit"
+    },
+    {
+      "name": "Flask",
+      "icon": "flask"
+    },
+    {
+      "name": "Jupyter",
+      "icon": "jupyter"
+    },
+    {
+      "name": "Matplotlib",
+      "icon": "matplotlib"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "Power BI",
+      "icon": "powerbi"
+    },
+    {
+      "name": "Tableau",
+      "icon": "tableau"
+    },
+    {
+      "name": "Java",
+      "icon": "java"
+    }
   ],
-
   "projects": [
     {
       "name": "VisionVoice",
       "url": "https://github.com/CodeWithParthiv/VisionVoice",
       "description": "Offline AI that describes photos out loud and fact-checks itself, cutting hallucinated objects from 18.1% to 6.7%.",
       "language": "Python",
-      "tags": ["pytorch", "llm", "text-to-speech"]
+      "tags": [
+        "pytorch",
+        "llm",
+        "text-to-speech"
+      ]
     },
     {
       "name": "Student-Performance-Predictor",
       "url": "https://github.com/CodeWithParthiv/Student-Performance-Predictor",
       "description": "ML web app that predicts whether a student will pass or fail from their study data.",
       "language": "Python",
-      "tags": ["machine-learning", "linear-regression"]
+      "tags": [
+        "machine-learning",
+        "linear-regression"
+      ]
     },
     {
       "name": "Footy-Metrics",
       "url": "https://github.com/CodeWithParthiv/Footy-Metrics",
       "description": "Python app that analyses football player performance in single matches and across a season.",
       "language": "Python",
-      "tags": ["data-analysis", "sports"]
+      "tags": [
+        "data-analysis",
+        "sports"
+      ]
     },
     {
       "name": "business-sales-analytics",
       "url": "https://github.com/CodeWithParthiv/business-sales-analytics",
       "description": "Analyses retail sales data to find trends and turn them into business insights.",
       "language": "Python",
-      "tags": ["data-analysis", "retail"]
+      "tags": [
+        "data-analysis",
+        "retail"
+      ]
     }
   ],
-
   "links": [
-    { "label": "Instagram", "icon": "instagram", "handle": "@parthivv.v_", "url": "https://www.instagram.com/parthivv.v_" },
-    { "label": "GitHub", "icon": "github", "handle": "@CodeWithParthiv", "url": "https://github.com/CodeWithParthiv" },
-    { "label": "LinkedIn", "icon": "linkedin", "handle": "parthiv-majumdar", "url": "https://www.linkedin.com/in/parthiv-majumdar-524046238" },
-    { "label": "Email", "icon": "email", "handle": "parthibmajumdar83@gmail.com", "url": "mailto:parthibmajumdar83@gmail.com" }
+    {
+      "label": "Instagram",
+      "icon": "instagram",
+      "handle": "@parthivv.v_",
+      "url": "https://www.instagram.com/parthivv.v_"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "handle": "@CodeWithParthiv",
+      "url": "https://github.com/CodeWithParthiv"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "handle": "parthiv-majumdar",
+      "url": "https://www.linkedin.com/in/parthiv-majumdar-524046238"
+    },
+    {
+      "label": "Email",
+      "icon": "email",
+      "handle": "parthibmajumdar83@gmail.com",
+      "url": "mailto:parthibmajumdar83@gmail.com"
+    }
   ],
-
-  "languages": { "exclude": [] },
-
+  "languages": {
+    "exclude": []
+  },
   "colors": {
     "light": {
-      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "card": "#F2FBFC",
+      "border": "#C6E8EE",
+      "text": "#062A30",
+      "muted": "#4D767D",
+      "squares": [
+        "#DDF1F4",
+        "#9EE3EC",
+        "#3CC4D8",
+        "#0891B2",
+        "#0E5F70"
+      ]
     },
     "dark": {
-      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "card": "#061317",
+      "border": "#12303A",
+      "text": "#E6FBFF",
+      "muted": "#7FA4AC",
+      "squares": [
+        "#0B2228",
+        "#0B4A55",
+        "#0E7A8C",
+        "#22D3EE",
+        "#A5F3FC"
+      ]
     }
   }
 }
