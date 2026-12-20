@@ -28,14 +28,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/analytics-dark.svg">
-  <img alt="GitHub analytics for CodeWithParthiv: 43 contributions in the last year, 30 public repos, 242 commits, 2 stars, languages by code size and contributions per week. Rebuilt daily from the GitHub API." src="profile/cards/analytics-light.svg" width="100%">
+  <img alt="GitHub analytics for CodeWithParthiv: 59 contributions in the last year, 30 public repos, 258 commits, 2 stars, languages by code size and contributions per week. Rebuilt daily from the GitHub API." src="profile/cards/analytics-light.svg" width="100%">
 </picture>
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/calendar-dark.svg">
-  <img alt="3D contribution calendar for the last year: 43 contributions on 11 active days. Best streak 32 days, highest in a day 13. Rebuilt daily from the GitHub API." src="profile/cards/calendar-light.svg" width="100%">
+  <img alt="3D contribution calendar for the last year: 59 contributions on 11 active days. Best streak 32 days, highest in a day 29. Rebuilt daily from the GitHub API." src="profile/cards/calendar-light.svg" width="100%">
 </picture>
 
 ## Flagship · VisionVoice
